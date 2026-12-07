@@ -36,6 +36,15 @@ post:
     To create a Draft shipment, use `draft` as the value for the `serviceTypeOrRateId` field when creating the shipment.
 
     When `serviceTypeOrRateId` is `draft`, the shipment is created as a draft with no service level selected, no pricing calculated, and no eligibility checks performed. The shipment cannot be scheduled or posted until a real service type is selected.
+
+    ## Labels and scheduling
+
+    Any shipment scheduled for pickup that hasn't had its labels downloaded yet will not post to drivers, and will instead follow the retry schedule below. During each attempt an email is sent to the email address of the root merchant account.
+
+    - **Attempt 1, at the scheduled time (T):** scheduled post pushed back 15 minutes, “Urgent: Please print labels” email.
+    - **Attempt 2, about T+15 min:** pushed back another 15 minutes, same “Urgent” email.
+    - **Attempt 3, about T+30 min:** pushed back another 15 minutes, same “Urgent” email.
+    - **Attempt 4, about T+45 min:** schedule cleared, shipment returns to Draft, counter resets, and the merchant gets an “unscheduled” email. Nothing retries after this.
   x-codeSamples:
     - $ref: ../../code_samples/Shell/shipments/create-shipment.yaml
 
