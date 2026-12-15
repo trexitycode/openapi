@@ -11,6 +11,8 @@ post:
 
     **NOTE** This endpoint will return a single `default` rate for the shipment.
 
+    **(ADDED IN v1.41)** In a hub market where Same Day Express is turned off for the market, this endpoint returns a single Same Day Standard (`samedaystandard`) rate instead, in the same response shape. Everywhere else it returns the Same Day Express (`default`) rate as before.
+
     Returns the estimated distance (in meters), estimated travel duration (in
     seconds), and fee from the pickup address to the delivery address.
 

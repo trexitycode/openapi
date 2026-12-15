@@ -21,6 +21,8 @@ properties:
 
           **(ADDED IN v1.39)** Hub types `samedaystandard`, `nextday`, and `nextdayexpress` are available only in enabled hub markets.
 
+          **(ADDED IN v1.41)** Outside hub markets, `samedaystandard` and `nextdayexpress` are refused with a `400`; `nextday` is still accepted. In a hub market where Same Day Express is turned off, `default` is refused with a `400`. See [Create a shipment](#operation/createShipment).
+
           Allowed values:
           - `samedaystandard` = Same Day Standard. Requires `pickupStartAt`. Only the calendar day is used.
           - `nextday` = Next Day. `pickupStartAt` is optional.
