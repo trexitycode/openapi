@@ -1,6 +1,6 @@
 openapi: 3.0.2
 info:
-  version: '1.40'
+  version: '1.41'
   title: Trexity API
   license:
     name: MIT
@@ -55,6 +55,8 @@ info:
 
     If `samedaystandard` or `nextdayexpress` is requested after that day’s cutoff,
     the request is rejected with `hub-pickup-cutoff-passed`. Book a later day of the same type instead.
+
+    **(ADDED IN v1.41)** In a hub market, Same Day Express (`default`) can be turned off for the whole market. Once it is off, [rates](#operation/getRates) start with Same Day Standard, the [simple rate](#operation/getSimpleRate) quotes Same Day Standard, and creating a shipment that names `default` is refused with a `400`. Outside hub markets, `samedaystandard` and `nextdayexpress` are refused with a `400`. In a hub market’s rates, Direct is always last.
 
     Update does not change `serviceType`. Repeat the existing type if you send it at all. Rate ids cannot be used on update.
 
