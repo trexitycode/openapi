@@ -26,7 +26,7 @@ properties:
           - `nextday` = Next Day. `pickupStartAt` is optional.
           - `nextdayexpress` = Next Day Express. `pickupStartAt` is optional **(UPDATED IN v1.41)**. When sent, only the calendar day is used.
           - `direct`
-          - `default` = Classic Same Day. Being retired on **January 4, 2027**.
+          - `default` = Classic Same Day. Being retired on **January 12, 2027**.
 
           If not provided, the API uses classic Same Day (`default`) where that product is still available.
       - type: string
