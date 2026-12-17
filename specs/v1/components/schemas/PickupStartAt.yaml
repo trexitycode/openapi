@@ -2,7 +2,9 @@ description: |
   Specifies the start of the pickup window for the shipment (i.e. the earliest time that the driver can arrive to pickup the shipment).
   The second and millsecond time components of the date will be ignored.
 
-  **(ADDED IN v1.39)** For `samedaystandard` and `nextdayexpress`, this field is required and only the calendar day is used. Pickup and delivery clock times come from that day’s hub wave. If that day’s cutoff has passed, the request is rejected with `hub-pickup-cutoff-passed`.
+  **(ADDED IN v1.39)** For `samedaystandard` and `nextdayexpress`, only the calendar day is used. Pickup and delivery clock times come from that day’s hub wave. If that day’s cutoff has passed, the request is rejected with `hub-pickup-cutoff-passed`.
+
+  **(UPDATED IN v1.41)** `pickupStartAt` is optional. If omitted, the first day the hub can take the pickup is chosen: today before that market’s hub cutoff, otherwise the next day.
 
   For `nextday`, this field is optional. When sent, only the calendar day is used the same way. When omitted, the next eligible day is chosen.
 
