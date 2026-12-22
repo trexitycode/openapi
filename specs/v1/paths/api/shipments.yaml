@@ -9,6 +9,19 @@ post:
 
     Use `serviceTypeOrRateId` to select a product. Hub types (`samedaystandard`, `nextday`, `nextdayexpress`) are available only in enabled hub markets.
 
+    **(ADDED IN v1.42)** A request is refused with `400`, code `invalid-input`, when it names a service the pickup location cannot book:
+
+    - **Hub market:** naming Same Day Express (`default`) while it is turned off for the market. Book Same Day Standard (`samedaystandard`) instead.
+    - **Any other market:** naming Next Day Express (`nextdayexpress`) or Same Day Standard (`samedaystandard`), which are offered only in hub markets. Next Day (`nextday`) is still accepted.
+
+    The `error` message names the service and says why it is not available, for example “Service type is not available: default. Same Day Express is turned off for this pickup location. Book Same Day Standard (samedaystandard) instead.” `params.name` is `serviceType`, `params.value` is the refused service type, and `params.reason` is one of:
+
+    - `turned-off` = The service is turned off for this pickup location or its market
+    - `hub-market-only` = The service is offered only in hub markets, and the pickup location is not in one
+    - `hub-settings-incomplete` = The hub service is not set up for the pickup location’s market yet
+
+    A request that names no service books the pickup location’s default service, which is checked the same way.
+
     **Creating a Same Day Standard shipment**
 
     **(ADDED IN v1.39)** Use `samedaystandard`. When `pickupStartAt` is sent, only the calendar day is used. The hub wave supplies pickup and delivery windows. After that day's cutoff the request is rejected with `hub-pickup-cutoff-passed`.
@@ -108,7 +121,7 @@ post:
                     - `invalid-pickup-address` = When the pickup address is invalid
                     - `invalid-delivery-address` = When the delivery address is invalid
                     - `pickup-point-outside-zone` = When the pickup address is outside Trexity's service area
-                    - `invalid-input` = When there are issues with the input data provided
+                    - `invalid-input` = When there are issues with the input data provided. **(ADDED IN v1.42)** Also returned when the requested service type is not available for the pickup location; `params.reason` says why
                     - `invalid-shipment-data` = When there are issues with the input data provided and the shipment entity cannot be instantiated
                     - `num-labels-too-large` = When numLabels is too large
                     - `invalid-scanids` = When the scanId specified is already in use

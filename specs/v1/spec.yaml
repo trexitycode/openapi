@@ -1,6 +1,6 @@
 openapi: 3.0.2
 info:
-  version: '1.41'
+  version: '1.42'
   title: Trexity API
   license:
     name: MIT
@@ -59,6 +59,8 @@ info:
     **(UPDATED IN v1.41)** Without `pickupStartAt`, a `samedaystandard` or `nextdayexpress` shipment is booked for today
     before that market’s hub cutoff, and for the next day after it. A rate returned for either type is quoted for that
     same day (see `estimatePickupAt`), so creating with its rate id books that day.
+
+    **(ADDED IN v1.42)** In a hub market, Same Day Express (`default`) can be turned off for the whole market. Once it is off, [rates](#operation/getRates) leave it out and creating a shipment that names `default` is refused with a `400`. Outside hub markets, `samedaystandard` and `nextdayexpress` are refused with a `400`.
 
     Update does not change `serviceType`. Repeat the existing type if you send it at all. Rate ids cannot be used on update.
 
