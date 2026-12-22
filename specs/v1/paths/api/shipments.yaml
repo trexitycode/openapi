@@ -11,7 +11,9 @@ post:
 
     **Creating a Same Day Standard shipment**
 
-    **(ADDED IN v1.39)** Use `samedaystandard`. `pickupStartAt` is required and only the calendar day is used. The hub wave supplies pickup and delivery windows. After that day's cutoff the request is rejected with `hub-pickup-cutoff-passed`.
+    **(ADDED IN v1.39)** Use `samedaystandard`. When `pickupStartAt` is sent, only the calendar day is used. The hub wave supplies pickup and delivery windows. After that day's cutoff the request is rejected with `hub-pickup-cutoff-passed`.
+
+    **(UPDATED IN v1.41)** `pickupStartAt` is optional. If omitted, the first day the hub can take the pickup is chosen: today before that market’s hub cutoff, otherwise the next day.
 
     **Creating a Next Day shipment**
 
@@ -21,11 +23,11 @@ post:
 
     **Creating a Next Day Express shipment**
 
-    **(ADDED IN v1.39)** Use `nextdayexpress`. `pickupStartAt` is required and only the calendar day is used, the same way as Same Day Standard.
+    **(ADDED IN v1.39)** Use `nextdayexpress`. `pickupStartAt` works the same way as for Same Day Standard, and **(UPDATED IN v1.41)** is optional.
 
     **Creating a classic Same Day shipment**
 
-    To create a classic Same Day shipment, use `default` as the value for the `serviceTypeOrRateId` field when creating the shipment. Classic Same Day is being retired on **January 4, 2027**. Prefer an explicit hub type.
+    To create a classic Same Day shipment, use `default` as the value for the `serviceTypeOrRateId` field when creating the shipment. Classic Same Day is being retired on **January 12, 2027**. Prefer an explicit hub type.
 
     **Creating a Direct shipment**
 
