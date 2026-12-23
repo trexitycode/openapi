@@ -8,7 +8,7 @@ post:
 
     **NOTE** This endpoint will return all available rates for a shipment.
 
-    **(ADDED IN v1.39)** The response may include `samedaystandard`, `nextday`, `nextdayexpress`, `direct` and Same Day Express (`default`), depending on the pickup location. Use a returned `serviceType` or rate id when creating the shipment. From **January 12, 2027**, Same Day Express (`default`) is no longer offered in some markets.
+    **(ADDED IN v1.39)** The response may include `samedaystandard`, `nextday`, `nextdayexpress`, `direct` and Same Day Express (`default`), depending on the pickup location. Use a returned `serviceType` or rate id when creating the shipment. Same Day Express (`default`) is not offered in some markets.
 
     **(ADDED IN v1.42)** A service that is turned off or not offered for the pickup location is left out. So is Same Day Standard or Next Day Express when no pickup day left can take the delivery. Where Same Day Express (`default`) is turned off, it is not returned.
 
