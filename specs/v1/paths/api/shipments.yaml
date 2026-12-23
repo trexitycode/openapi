@@ -7,7 +7,7 @@ post:
 
     If no `pickupAddress` is specified then the merchant's business address will be used as the pickup address.
 
-    Use `serviceTypeOrRateId` to select a product. Hub types (`samedaystandard`, `nextday`, `nextdayexpress`) are available only in enabled hub markets.
+    Use `serviceTypeOrRateId` to select a product. Use [calculate rates](#operation/getRates) to get the servcie types available in the market.
 
     **(ADDED IN v1.42)** A request is refused with `400`, code `invalid-input`, when it names a service the pickup location cannot book:
 
@@ -40,7 +40,7 @@ post:
 
     **Creating a Same Day Express shipment**
 
-    To create a Same Day Express shipment, use `default` as the value for the `serviceTypeOrRateId` field when creating the shipment. Same Day Express is being retired on **January 12, 2027**. Prefer an explicit hub type.
+    To create a Same Day Express shipment, use `default` as the value for the `serviceTypeOrRateId` field when creating the shipment.
 
     **Creating a Direct shipment**
 
