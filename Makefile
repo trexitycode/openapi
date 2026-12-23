@@ -18,7 +18,10 @@ $(BUNDLED_SPECS): dist/%.json: specs/%/spec.yaml $(shell find specs/$* -type f)
 preview:
 	@mkdir -p $(dir $(PREVIEW_HTML))
 	@$(OPENAPI) build-docs specs/$(VERSION)/spec.yaml --output $(PREVIEW_HTML)
-	@(command -v open >/dev/null && open $(PREVIEW_HTML)) || (command -v xdg-open >/dev/null && xdg-open $(PREVIEW_HTML)) || echo "Open $(abspath $(PREVIEW_HTML)) in a browser."
+	@echo "Open $(abspath $(PREVIEW_HTML)) in a browser."
+	@# Only macOS `open` opens a file; Debian's `open` is openvt. Neither opener
+	@# may hold up the watch loop, so it runs in the background.
+	@if [ "$$(uname)" = Darwin ]; then open $(PREVIEW_HTML); elif command -v xdg-open >/dev/null; then xdg-open $(PREVIEW_HTML) >/dev/null 2>&1 & fi
 	@echo "Watching specs/$(VERSION) for changes. Press Ctrl+C to stop."
 	@while sleep 1; do \
 		if [ -n "$$(find specs/$(VERSION) -type f -newer $(PREVIEW_HTML) -print -quit)" ]; then \
