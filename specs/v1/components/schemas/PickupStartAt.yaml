@@ -10,7 +10,7 @@ description: |
 
   For Direct, any pickup start time in the future is available. It will be implied that the pickup window is 2 hours long from the start time.
 
-  For classic Same Day (`default`), this value must match the start of an available pickup window.
+  For Same Day Express (`default`), this value must match the start of an available pickup window.
 
   **Data type**
 

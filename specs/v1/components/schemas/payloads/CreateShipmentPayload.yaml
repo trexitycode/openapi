@@ -23,14 +23,12 @@ properties:
 
           **(ADDED IN v1.42)** Outside hub markets, `samedaystandard` and `nextdayexpress` are refused with a `400`; `nextday` is still accepted. In a hub market where Same Day Express is turned off, `default` is refused with a `400`. See [Create a shipment](#operation/createShipment).
 
-          Allowed values:
+          Allowed values, but not all will be available in each market:
           - `samedaystandard` = Same Day Standard. `pickupStartAt` is optional **(UPDATED IN v1.41)**. When sent, only the calendar day is used.
           - `nextday` = Next Day. `pickupStartAt` is optional.
           - `nextdayexpress` = Next Day Express. `pickupStartAt` is optional **(UPDATED IN v1.41)**. When sent, only the calendar day is used.
           - `direct`
-          - `default` = Classic Same Day. Being retired on **January 12, 2027**.
-
-          If not provided, the API uses classic Same Day (`default`) where that product is still available.
+          - `default` = Same Day Express
       - type: string
         format: uuid
         description: |

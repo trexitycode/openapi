@@ -8,7 +8,7 @@ post:
 
     **NOTE** This endpoint will return all available rates for a shipment.
 
-    **(ADDED IN v1.39)** The response may include hub types (`samedaystandard`, `nextday`, `nextdayexpress`) as well as classic Same Day (`default`), depending on the pickup market. Use a returned `serviceType` or rate id when creating the shipment. Classic Same Day (`default`) is being retired on **January 12, 2027**.
+    **(ADDED IN v1.39)** The response may include hub types (`samedaystandard`, `nextday`, `nextdayexpress`) as well as Same Day Express (`default`), depending on the pickup market. Use a returned `serviceType` or rate id when creating the shipment. Same Day Express (`default`) is being retired on **January 12, 2027**.
 
     **(ADDED IN v1.42)** A service that is turned off or not offered for the pickup location is left out, as is a hub service with no upcoming hub run that can take the delivery. Once Same Day Express (`default`) is turned off for a hub market it is not returned there.
 
