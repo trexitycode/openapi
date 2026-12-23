@@ -14,7 +14,13 @@ post:
     - Same Day Express (`default`) where it is turned off. Book Same Day Standard (`samedaystandard`) instead.
     - Same Day Standard (`samedaystandard`) or Next Day Express (`nextdayexpress`) where they aren't offered. Next Day (`nextday`) isn't limited to those markets.
 
-    The `error` message includes “Service type is not available:” and the service type. `params.name` is `serviceType`, and `params.value` is the refused service type.
+    The `error` message starts with “Service type is not available:” and the service type. **(ADDED IN v1.43)** It then names the service and says why, for example “Service type is not available: default. Same Day Express is turned off for this pickup location. Book Same Day Standard (samedaystandard) instead.”
+
+    `params.name` is `serviceType`, and `params.value` is the refused service type. **(ADDED IN v1.43)** `params.reason` is one of:
+
+    - `turned-off` = The service is turned off for this pickup location or its market
+    - `hub-market-only` = The service isn't offered in the pickup location’s market
+    - `hub-settings-incomplete` = The service isn't set up for the pickup location’s market yet
 
     A request that names no service books the pickup location’s default service, which is checked the same way.
 
@@ -50,7 +56,7 @@ post:
 
     ## Service type when none is provided
 
-    If a create request has no `serviceTypeOrRateId`, we start with the pickup location’s default service, or Same Day Express (`default`) if it has none.
+    If a create request has no `serviceTypeOrRateId`, we start with the pickup location’s default service. If it has none, we start with Same Day Standard (`samedaystandard`) where Same Day Express isn't offered, otherwise Same Day Express (`default`).
 
     We may then book a different service:
 
@@ -58,11 +64,9 @@ post:
     | --- | --- | --- |
     | Same Day Express | It isn't available for the destination | Direct |
     | Next Day | It isn't available for the destination | Direct |
-    | Next Day | There is no Next Day rate | Same Day Express, otherwise Direct |
+    | Next Day | There is no Next Day rate | Same Day Express, or Same Day Standard where Same Day Express isn't offered, otherwise Direct |
     | Next Day | The delivery is perishable | Same Day Express |
     | Next Day | The delivery has more than one order | Same Day Express, or the request is refused in some markets |
-
-    **From January 12, 2027**, in markets where Same Day Express is no longer offered, a pickup location with no default service starts with Same Day Standard (`samedaystandard`). A Next Day delivery with no Next Day rate is booked as Same Day Standard when it can be, otherwise Direct.
 
     A delivery that can't be scheduled for the requested day may be saved as a draft.
 
@@ -137,7 +141,7 @@ post:
                     - `invalid-pickup-address` = When the pickup address is invalid
                     - `invalid-delivery-address` = When the delivery address is invalid
                     - `pickup-point-outside-zone` = When the pickup address is outside Trexity's service area
-                    - `invalid-input` = When there are issues with the input data provided. **(ADDED IN v1.42)** Also returned when the requested service type is not available for the pickup location
+                    - `invalid-input` = When there are issues with the input data provided. **(ADDED IN v1.42)** Also returned when the requested service type is not available for the pickup location; **(ADDED IN v1.43)** `params.reason` says why
                     - `invalid-shipment-data` = When there are issues with the input data provided and the shipment entity cannot be instantiated
                     - `num-labels-too-large` = When numLabels is too large
                     - `invalid-scanids` = When the scanId specified is already in use

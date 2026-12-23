@@ -17,7 +17,7 @@ properties:
     description: |
       **(ADDED IN v1.31)** The shipment service type associated to the shipment rate.
 
-      **(ADDED IN v1.39)** Common values include `samedaystandard`, `nextday`, `nextdayexpress`, `direct`, and `default` (Same Day Express). A service appears only when the pickup location can book it. From **January 12, 2027**, Same Day Express (`default`) is no longer offered in some markets.
+      **(ADDED IN v1.39)** Common values include `samedaystandard`, `nextday`, `nextdayexpress`, `direct`, and `default` (Same Day Express). A service appears only when the pickup location can book it. Same Day Express (`default`) is not offered in some markets.
     example: samedaystandard
   currency:
     type: string
