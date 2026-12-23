@@ -7,26 +7,22 @@ post:
 
     If no `pickupAddress` is specified then the merchant's business address will be used as the pickup address.
 
-    Use `serviceTypeOrRateId` to select a product. Use [calculate rates](#operation/getRates) to get the servcie types available in the market.
+    Use `serviceTypeOrRateId` to select a product. Use [calculate rates](#operation/getRates) to get the service types available in the market.
 
     **(ADDED IN v1.42)** A request is refused with `400`, code `invalid-input`, when it names a service the pickup location cannot book:
 
-    - **Hub market:** naming Same Day Express (`default`) while it is turned off for the market. Book Same Day Standard (`samedaystandard`) instead.
-    - **Any other market:** naming Next Day Express (`nextdayexpress`) or Same Day Standard (`samedaystandard`), which are offered only in hub markets. Next Day (`nextday`) is still accepted.
+    - Same Day Express (`default`) where it is turned off. Book Same Day Standard (`samedaystandard`) instead.
+    - Same Day Standard (`samedaystandard`) or Next Day Express (`nextdayexpress`) where they aren't offered. Next Day (`nextday`) isn't limited to those markets.
 
-    The `error` message names the service and says why it is not available, for example “Service type is not available: default. Same Day Express is turned off for this pickup location. Book Same Day Standard (samedaystandard) instead.” `params.name` is `serviceType`, `params.value` is the refused service type, and `params.reason` is one of:
-
-    - `turned-off` = The service is turned off for this pickup location or its market
-    - `hub-market-only` = The service is offered only in hub markets, and the pickup location is not in one
-    - `hub-settings-incomplete` = The hub service is not set up for the pickup location’s market yet
+    The `error` message includes “Service type is not available:” and the service type. `params.name` is `serviceType`, and `params.value` is the refused service type.
 
     A request that names no service books the pickup location’s default service, which is checked the same way.
 
     **Creating a Same Day Standard shipment**
 
-    **(ADDED IN v1.39)** Use `samedaystandard`. When `pickupStartAt` is sent, only the calendar day is used. The hub wave supplies pickup and delivery windows. After that day's cutoff the request is rejected with `hub-pickup-cutoff-passed`.
+    **(ADDED IN v1.39)** Use `samedaystandard`. When `pickupStartAt` is sent, only the calendar day is used. That day’s schedule sets the pickup and delivery windows. After that day's cutoff the request is rejected with `hub-pickup-cutoff-passed`.
 
-    **(UPDATED IN v1.41)** `pickupStartAt` is optional. If omitted, the first day the hub can take the pickup is chosen: today before that market’s hub cutoff, otherwise the next day.
+    **(UPDATED IN v1.41)** `pickupStartAt` is optional. If omitted, the first day available is chosen: today before that market’s cutoff, otherwise the next day.
 
     **Creating a Next Day shipment**
 
@@ -54,7 +50,7 @@ post:
 
     ## Service type when none is provided
 
-    If a create delivery request has no `serviceType` or rate ID, we start with the pickup location's default service. Without one, we use Same Day Express or Same Day Standard, depending on the pickup area.
+    If a create request has no `serviceTypeOrRateId`, we start with the pickup location’s default service, or Same Day Express (`default`) if it has none.
 
     We may then book a different service:
 
@@ -62,9 +58,11 @@ post:
     | --- | --- | --- |
     | Same Day Express | It isn't available for the destination | Direct |
     | Next Day | It isn't available for the destination | Direct |
-    | Next Day | There is no Next Day rate | Same Day Express or Same Day Standard if available, otherwise Direct |
+    | Next Day | There is no Next Day rate | Same Day Express, otherwise Direct |
     | Next Day | The delivery is perishable | Same Day Express |
-    | Next Day | The delivery has more than one order | Same Day Express, or the request is refused in some areas |
+    | Next Day | The delivery has more than one order | Same Day Express, or the request is refused in some markets |
+
+    **From January 12, 2027**, in markets where Same Day Express is no longer offered, a pickup location with no default service starts with Same Day Standard (`samedaystandard`). A Next Day delivery with no Next Day rate is booked as Same Day Standard when it can be, otherwise Direct.
 
     A delivery that can't be scheduled for the requested day may be saved as a draft.
 
@@ -139,7 +137,7 @@ post:
                     - `invalid-pickup-address` = When the pickup address is invalid
                     - `invalid-delivery-address` = When the delivery address is invalid
                     - `pickup-point-outside-zone` = When the pickup address is outside Trexity's service area
-                    - `invalid-input` = When there are issues with the input data provided. **(ADDED IN v1.42)** Also returned when the requested service type is not available for the pickup location; `params.reason` says why
+                    - `invalid-input` = When there are issues with the input data provided. **(ADDED IN v1.42)** Also returned when the requested service type is not available for the pickup location
                     - `invalid-shipment-data` = When there are issues with the input data provided and the shipment entity cannot be instantiated
                     - `num-labels-too-large` = When numLabels is too large
                     - `invalid-scanids` = When the scanId specified is already in use
@@ -150,7 +148,7 @@ post:
                     - `merchant-disabled` = The merchant has been disabled
                     - `missing-profile-details` = The merchant has an incomplete profile
                     - `no-shipment-rate` = A shipment rate failed to be calculated due to delivery or pickup address geofencing error
-                    - **(ADDED IN v1.39)** `hub-pickup-cutoff-passed` = The cutoff for the requested hub service type and calendar day has passed. Choose a later day of the same type.
+                    - **(ADDED IN v1.39)** `hub-pickup-cutoff-passed` = The cutoff for the requested Same Day Standard or Next Day Express day has passed. Choose a later day of the same type.
                     - **(ADDED IN v1.38)** `idempotency-key-invalid` = The Idempotency-Key header is empty, longer than 255 characters, or contains non-printable characters
     '409':
       description: |

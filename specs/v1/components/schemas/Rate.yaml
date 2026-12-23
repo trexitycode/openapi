@@ -14,7 +14,7 @@ properties:
     description: |
       **(ADDED IN v1.31)** The delivery service type associated to the delivery rate.
 
-      **(ADDED IN v1.39)** Common values include `samedaystandard`, `nextday`, `nextdayexpress`, `direct`, and `default` (Same Day Express). Hub types appear only when they are available in the pickup market. Same Day Express (`default`) is being retired on **January 12, 2027**.
+      **(ADDED IN v1.39)** Common values include `samedaystandard`, `nextday`, `nextdayexpress`, `direct`, and `default` (Same Day Express). A service appears only when the pickup location can book it. From **January 12, 2027**, Same Day Express (`default`) is no longer offered in some markets.
     example: samedaystandard
   currency:
     type: string

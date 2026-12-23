@@ -41,9 +41,9 @@ info:
 
     ## Service types
 
-    **Not all service types are available in all markets.** Use [claculating rates](#operation/getRates) to get the available rates that can be used when creating a shipment.
+    **Not all service types are available in all markets.** Use [Calculate rates](#operation/getRates) to see which services can be booked when creating a shipment.
 
-    - `samedaystandard` — Same Day Standard. `pickupStartAt` is optional **(UPDATED IN v1.41)**. When sent, only the calendar day is used. When omitted, the first day the available is chosen. Pickup and delivery windows come from that day’s wave. Rate descriptions use a **window** (between 5 PM and 8 PM).
+    - `samedaystandard` — Same Day Standard. `pickupStartAt` is optional **(UPDATED IN v1.41)**. When sent, only the calendar day is used. When omitted, the first day available is chosen. Pickup and delivery windows come from that day’s wave. Rate descriptions use a **window** (between 5 PM and 8 PM).
     - `nextday` — Next Day. `pickupStartAt` is optional. If omitted, the next eligible day is chosen automatically.
     - `nextdayexpress` — Next Day Express. `pickupStartAt` is optional **(UPDATED IN v1.41)**. When sent, only the calendar day is used. When omitted, the first day available is chosen. Rate descriptions use a **deadline** (by 5 PM).
     - `direct` — Direct.
@@ -64,13 +64,13 @@ info:
     and optionally a pickup time to create a shipment.
 
     1. [Calculate rates](#operation/getRates) by specifying pickup information, customer information and the delivery address
-    2. [Create a shipment](#operation/createShipment) specify the parcels, customer information delivery address, and optionally a rate ID or a shipment service type obtained from the calculating the rates.
-    3. [Schedule for pickup](#operation/updateShipment) to set a pickup time of the shipment, or for Direct shipments indicate the shipment is [ready for pickup](#operation/shipmentReadyForPickup).
+    2. [Create a shipment](#operation/createShipment) specify the parcels, customer information, delivery address, and optionally a rate ID or a shipment service type from the calculated rates.
+    3. If you didn’t set a pickup time when creating, [schedule for pickup](#operation/updateShipment) to set one, or for Direct shipments indicate the shipment is [ready for pickup](#operation/shipmentReadyForPickup). Same Day Standard, Next Day and Next Day Express are scheduled at create even without a pickup time.
     4. [Get parcel label](#operation/getParcelLabel) for the parcel then affix to your packaging.
 
     ## Rating and Service Types
 
-    **Not all service types are available in all markets.** Use [claculating rates](#operation/getRates) to get the available rates that can be used when creating a shipment.
+    **Not all service types are available in all markets.** Use [Calculate rates](#operation/getRates) to see which services can be booked when creating a shipment.
 
     The following service types are available and have different rating rules:
     - `samedaystandard` = Same Day Standard. `pickupStartAt` (calendar day) is optional. If omitted, the first day available is chosen. Rate copy is a delivery window (5 PM–8 PM).
@@ -88,7 +88,7 @@ info:
 
     ### Cutoff Time
 
-    For these service types `samedaystandard` and `nextdayexpress`, booking the current local calendar day is rejected with `hub-pickup-cutoff-passed` after that market’s cutoff. Choose a later day of the same type, or **(UPDATED IN v1.41)** leave out `pickupStartAt` to book the next day available.
+    For `samedaystandard` and `nextdayexpress`, booking the current local calendar day is rejected with `hub-pickup-cutoff-passed` after that market’s cutoff. Choose a later day of the same type, or **(UPDATED IN v1.41)** leave out `pickupStartAt` to book the next day available.
 
     For Same Day Express (`default`) and Direct, Trexity uses a dynamic range that looks at the shipment delivery duration, distance, and adds a buffer time. We recommend **5:00 PM local time** as a practical cutoff when scheduling Same Day Express pickup so the shipment can still be delivered before 8:00 PM local time.
     

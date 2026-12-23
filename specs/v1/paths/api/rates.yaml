@@ -8,9 +8,9 @@ post:
 
     **NOTE** This endpoint will return all available rates for a shipment.
 
-    **(ADDED IN v1.39)** The response may include hub types (`samedaystandard`, `nextday`, `nextdayexpress`) as well as Same Day Express (`default`), depending on the pickup market. Use a returned `serviceType` or rate id when creating the shipment. Same Day Express (`default`) is being retired on **January 12, 2027**.
+    **(ADDED IN v1.39)** The response may include `samedaystandard`, `nextday`, `nextdayexpress`, `direct` and Same Day Express (`default`), depending on the pickup location. Use a returned `serviceType` or rate id when creating the shipment. From **January 12, 2027**, Same Day Express (`default`) is no longer offered in some markets.
 
-    **(ADDED IN v1.42)** A service that is turned off or not offered for the pickup location is left out, as is a hub service with no upcoming hub run that can take the delivery. Once Same Day Express (`default`) is turned off for a hub market it is not returned there.
+    **(ADDED IN v1.42)** A service that is turned off or not offered for the pickup location is left out. So is Same Day Standard or Next Day Express when no pickup day left can take the delivery. Where Same Day Express (`default`) is turned off, it is not returned.
 
     **(ADDED IN v1.40)** Optional `requiresPersonHandoff`, `requiresSignature`, and `containsAlcohol` fields can be provided to quote PIN verification and signature surcharges (`returnable-features` in `surchargesWithoutTaxes`). When omitted, each flag falls back to the pickup merchant location’s corresponding default setting.
 
@@ -80,7 +80,7 @@ post:
                   - `invalid-data-payload` = When there are issues with the input data provided
                   - `num-labels-too-large` = When numLabels is too large
                   - `time-constraint-violation` = When the delivery/pickup time constraints specified cannot be met
-                  - **(ADDED IN v1.39)** `hub-pickup-cutoff-passed` = The cutoff for a requested hub service type and calendar day has passed
+                  - **(ADDED IN v1.39)** `hub-pickup-cutoff-passed` = The cutoff for a requested Same Day Standard or Next Day Express day has passed
     '401':
       description: Unauthorized
     '403':
