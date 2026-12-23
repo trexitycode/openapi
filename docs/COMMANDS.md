@@ -41,3 +41,5 @@ make preview VERSION={version}
 ```
 
 Example: `make preview VERSION=v1`
+
+It builds the docs into `.preview/{version}.html` and opens that page. While it runs it rebuilds the page each time a file under the spec changes, so refresh the browser to see an edit. Press Ctrl+C to stop.
