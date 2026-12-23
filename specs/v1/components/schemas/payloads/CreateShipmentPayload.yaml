@@ -19,16 +19,16 @@ properties:
         description: |
           **(ADDED IN v1.31)** The optional service type to use when creating the shipment.
 
-          **(ADDED IN v1.39)** Hub types `samedaystandard`, `nextday`, and `nextdayexpress` are available only in enabled hub markets.
+          **(ADDED IN v1.39)** `samedaystandard` and `nextdayexpress` are offered only in some markets. [Calculate rates](#operation/getRates) to see which services the pickup location can book.
 
-          Allowed values:
+          **(ADDED IN v1.42)** Where they aren't offered, `samedaystandard` and `nextdayexpress` are refused with a `400`. `nextday` isn't limited to those markets. Where Same Day Express is turned off, `default` is refused with a `400`. If no service is sent, see “Service type when none is provided” in [Create a shipment](#operation/createShipment).
+
+          Allowed values, but not all will be available in each market:
           - `samedaystandard` = Same Day Standard. `pickupStartAt` is optional **(UPDATED IN v1.41)**. When sent, only the calendar day is used.
           - `nextday` = Next Day. `pickupStartAt` is optional.
           - `nextdayexpress` = Next Day Express. `pickupStartAt` is optional **(UPDATED IN v1.41)**. When sent, only the calendar day is used.
           - `direct`
-          - `default` = Classic Same Day. Being retired on **January 12, 2027**.
-
-          If not provided, the API uses classic Same Day (`default`) where that product is still available.
+          - `default` = Same Day Express
       - type: string
         format: uuid
         description: |
