@@ -9,10 +9,7 @@ post:
 
     Use `serviceTypeOrRateId` to select a product. Use [calculate rates](#operation/getRates) to get the service types available in the market.
 
-    **(ADDED IN v1.42)** A request is refused with `400`, code `invalid-input`, when it names a service the pickup location cannot book:
-
-    - Same Day Express (`default`) where it is turned off. Book Same Day Standard (`samedaystandard`) instead.
-    - Same Day Standard (`samedaystandard`) or Next Day Express (`nextdayexpress`) where they aren't offered. Next Day (`nextday`) isn't limited to those markets.
+    **(ADDED IN v1.42)** A request is refused with `400`, code `invalid-input`, when it names a service the pickup location cannot book, such as Same Day Standard (`samedaystandard`) or Next Day Express (`nextdayexpress`) where they aren't offered. Next Day (`nextday`) isn't limited to those markets.
 
     The `error` message includes “Service type is not available:” and the service type. `params.name` is `serviceType`, and `params.value` is the refused service type.
 
@@ -50,7 +47,7 @@ post:
 
     ## Service type when none is provided
 
-    If a create request has no `serviceTypeOrRateId`, we start with the pickup location’s default service, or Same Day Express (`default`) if it has none.
+    If a create request has no `serviceTypeOrRateId`, we start with the pickup location’s default service. **(UPDATED IN v1.43)** If it has none, or its default is a service that is no longer offered there, we start with Same Day Standard (`samedaystandard`) in markets that offer it, and with Same Day Express (`default`) everywhere else.
 
     We may then book a different service:
 
@@ -62,7 +59,7 @@ post:
     | Next Day | The delivery is perishable | Same Day Express |
     | Next Day | The delivery has more than one order | Same Day Express, or the request is refused in some markets |
 
-    **From January 12, 2027**, in markets where Same Day Express is no longer offered, a pickup location with no default service starts with Same Day Standard (`samedaystandard`). A Next Day delivery with no Next Day rate is booked as Same Day Standard when it can be, otherwise Direct.
+    **(UPDATED IN v1.43)** When we start with Same Day Standard, the delivery is booked for the day in `pickupStartAt` or `deliverStartAt`, or the first day available when you send neither. It isn't switched to another service: the request returns a `400` error if Same Day Standard isn't available for the destination.
 
     A delivery that can't be scheduled for the requested day may be saved as a draft.
 
