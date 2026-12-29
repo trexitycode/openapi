@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.2",
   "info": {
-    "version": "1.42",
+    "version": "1.43",
     "title": "Trexity API",
     "license": {
       "name": "MIT",
@@ -6832,7 +6832,7 @@
       },
       "ParcelLoad": {
         "type": "object",
-        "description": "**(ADDED IN v1.9)** Optional dimensions and weight of the parcel. This\nwill inform the driver matching algorithm accordingly.\n\n**(CHANGED IN v1.17)** The maximums have changed from 130 cm length, 80 cm width\nand 80 cm height, to 91 cm for any dimension. The maximum for weight changed from\n30000 grams to 15876.\n\n**(CHANGED IN v1.23)** The maximum weight changed from 15876 to 9072 grams to coincides\nwith our merchant code of conduct policy.\n\n**(CHANGED IN v1.24)** The maximum weight changed from 9072 back to 15876 grams to give\nmerchants time to adjust to the new weight limit.\n\n**(CHANGED IN v1.38)** Maximum package dimensions are approximately\n20 x 12 x 12 inches (50 x 30 x 30 centimeters), with no individual\ndimension greater than 50 centimeters. The maximum weight remains 15876\ngrams (~35 lbs).\n",
+        "description": "**(ADDED IN v1.9)** Optional dimensions and weight of the parcel. This\nwill inform the driver matching algorithm accordingly.\n\n**(CHANGED IN v1.17)** The maximums have changed from 130 cm length, 80 cm width\nand 80 cm height, to 91 cm for any dimension. The maximum for weight changed from\n30000 grams to 15876.\n\n**(CHANGED IN v1.23)** The maximum weight changed from 15876 to 9072 grams to coincides\nwith our merchant code of conduct policy.\n\n**(CHANGED IN v1.24)** The maximum weight changed from 9072 back to 15876 grams to give\nmerchants time to adjust to the new weight limit.\n\n**(CHANGED IN v1.38)** Maximum package dimensions are approximately\n20 x 12 x 12 inches (50 x 30 x 30 centimeters), with no individual\ndimension greater than 50 centimeters. The maximum weight remains 15876\ngrams (~35 lbs).\n\n**(CHANGED IN v1.43)** The maximum weight changed from 15876 to 27216 grams (60 lbs).\nThe maximum dimensions are unchanged.\n",
         "properties": {
           "length": {
             "type": "integer",
@@ -6855,8 +6855,8 @@
           "weight": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 15876,
-            "description": "Weight (in grams). Maximum is ~35 lbs."
+            "maximum": 27216,
+            "description": "Weight (in grams). Maximum is 27216 g (60 lbs)."
           }
         }
       },

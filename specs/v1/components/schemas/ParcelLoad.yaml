@@ -17,6 +17,9 @@ description: |
   20 x 12 x 12 inches (50 x 30 x 30 centimeters), with no individual
   dimension greater than 50 centimeters. The maximum weight remains 15876
   grams (~35 lbs).
+
+  **(CHANGED IN v1.43)** The maximum weight changed from 15876 to 27216 grams (60 lbs).
+  The maximum dimensions are unchanged.
 properties:
   length:
     type: integer
@@ -36,5 +39,5 @@ properties:
   weight:
     type: integer
     minimum: 0
-    maximum: 15876
-    description: Weight (in grams). Maximum is ~35 lbs.
+    maximum: 27216
+    description: Weight (in grams). Maximum is 27216 g (60 lbs).
